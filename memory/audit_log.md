@@ -480,3 +480,30 @@ Simulated PR created: repro-failure-branch -> main
 - 2026-04-09T19:38:55.116505+00:00: Divergence detection started
 - 2026-04-09T19:38:55.274713+00:00: [ERROR] Divergence check failed.
 - 2026-04-09T19:38:55.347497+00:00: Simulated replication PR created.\n
+## Pipeline Run
+
+- PIPELINE_START: 2026-04-09T19:38:52.651973+00:00
+- BASELINE_TAG_CREATED: baseline-v1
+- [STEP 1] Running experiment
+- 2026-04-09T19:38:52.716048+00:00 [STEP 1] python scripts/run_experiment.py
+- STDOUT:
+Experiment re-run complete: seed=7, accuracy=0.81, loss=0.5225
+- EXIT_CODE: 0
+- [STEP 2] Detecting divergence
+- 2026-04-09T19:38:55.116505+00:00 [STEP 2] python scripts/compare_results.py
+- STDERR:
+Traceback (most recent call last):
+  File "C:\Users\prapu\AppData\Local\Temp\audit_repo\scripts\compare_results.py", line 97, in <module>
+    main()
+  File "C:\Users\prapu\AppData\Local\Temp\audit_repo\scripts\compare_results.py", line 64, in main
+    enforce_metadata(baseline, "baseline")
+  File "C:\Users\prapu\AppData\Local\Temp\audit_repo\scripts\compare_results.py", line 55, in enforce_metadata
+    raise ValueError(f"Policy violation in {name}: missing dataset.hash")
+ValueError: Policy violation in baseline: missing dataset.hash
+- EXIT_CODE: 1
+- [ERROR] Divergence check failed.
+- 2026-04-09T19:38:55.274713+00:00 [FAILURE-HANDLER] python scripts/create_pr.py
+- STDOUT:
+Simulated PR created: repro-failure-branch -> main
+- EXIT_CODE: 0
+- FINAL_RESULT: FAILURE
