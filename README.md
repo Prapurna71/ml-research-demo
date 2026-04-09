@@ -20,6 +20,6 @@ The script reads `params.yaml`, trains the model, evaluates it on a deterministi
 
 ## Expected results
 
-With the baseline configuration (`seed: 42`, `n_estimators: 100`, `max_depth: 5`), accuracy should be stable at roughly `0.90+`.
+The first commit in the history is the stable reference run. With the baseline configuration (`seed: 42`, `n_estimators: 100`, `max_depth: 5`), accuracy is stable at roughly `0.90+` and is stored in `experiments/baseline.yaml`.
 
-`experiments/baseline.yaml` is the reference run from the reproducible setup. If a later revision changes data handling or model settings, `experiments/current.yaml` should drift enough for an external auditing agent to flag the regression.
+The current branch intentionally introduces a data-loading regression plus a weaker model depth. On the Iris dataset, that pushes `experiments/current.yaml` down to roughly `0.78` so an external auditing agent can flag the reproducibility failure and explain the cause.

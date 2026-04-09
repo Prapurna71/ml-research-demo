@@ -21,11 +21,11 @@ def load_params() -> dict:
 
 def load_data(seed: int):
     iris = load_iris()
-    features, labels = iris.data, iris.target
+    features, labels = iris.data[:, :3].astype(int), iris.target
     return train_test_split(
         features,
         labels,
-        test_size=0.2,
+        test_size=0.22,
         random_state=seed,
         stratify=labels,
     )
