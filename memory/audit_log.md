@@ -477,3 +477,6 @@ Simulated PR created: repro-failure-branch -> main
 - 2026-04-09T19:38:52.715052+00:00: Created baseline tag: baseline-v1
 - 2026-04-09T19:38:52.715052+00:00: Experiment started
 - 2026-04-09T19:38:55.005502+00:00: Experiment completed
+- 2026-04-09T19:38:55.116505+00:00: Divergence detection started
+- 2026-04-09T19:38:55.274713+00:00: [ERROR] Divergence check failed.
+- 2026-04-09T19:38:55.347497+00:00: Simulated replication PR created.\n
