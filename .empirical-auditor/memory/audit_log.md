@@ -866,4 +866,43 @@ Simulated PR created: repro-failure-1775823101 -> main (analysis-only, no code c
 - 2026-04-10T12:17:46.064746+00:00: Report generation started
 - 2026-04-10T12:17:46.352434+00:00: Report generated
 - 2026-04-10T12:17:46.510400+00:00: PR simulation started
-- 2026-04-10T12:17:46.596698+00:00: Simulated analysis branch created: repro-failure-1775823457.\n
+- 2026-04-10T12:17:46.596698+00:00: Simulated analysis branch created: repro-failure-1775823457.\n- 2026-04-10T12:17:47.014694+00:00: PR simulation completed
+
+## Pipeline Run
+
+- PIPELINE_START: 2026-04-10T12:17:40.026493+00:00
+- BASELINE_TAG_CREATED: baseline-v1
+- [STEP 1] Running experiment
+- 2026-04-10T12:17:40.132606+00:00 [STEP 1] python scripts/run_experiment.py
+- STDOUT:
+Experiment re-run complete: seed=7, accuracy=0.81, loss=0.5225
+- EXIT_CODE: 0
+- [STEP 2] Detecting divergence
+- 2026-04-10T12:17:43.846408+00:00 [STEP 2] python scripts/compare_results.py
+- STDOUT:
+[WARNING] Failed to parse baseline from baseline-v1; falling back to workspace baseline
+divergence=true
+accuracy_diff=0.1789 threshold=0.05 loss_diff=0.4063
+- EXIT_CODE: 0
+- 2026-04-10T12:17:44.298889+00:00 [DECISION] python scripts/decision_engine.py
+- STDOUT:
+{"severity": "high", "actions": ["bisect", "blame", "report", "pr"], "reasoning": "Divergence exceeds 0.05; full forensic analysis is required.", "metadata": {"accuracy_diff": 0.1789, "divergence": true, "seed": 7, "dataset_hash_present": true, "demo": false}}
+- EXIT_CODE: 0
+- [STEP 4] Running blame analysis
+- 2026-04-10T12:17:44.670213+00:00 [STEP 4] python scripts/blame_analysis.py
+- STDOUT:
+[INFO] Using intelligent fallback reasoning
+{'root_cause': {'summary': 'Hyperparameter changes interacted with seed/randomness controls, producing unstable optimization behavior and measurable metric drift (accuracy drop 0.1789, loss increase 0.4063).', 'category': 'Hyperparameter instability', 'fix': 'Revert the unstable hyperparameter update, lock seed and random_state values, and validate with repeated runs under identical train/test split conditions.', 'source': 'intelligent-fallback', 'confidence': 95, 'reasoning_steps': ['Parsed git diff signals with keywords: seed.', 'Observed metric shift: accuracy drop 0.1789, loss increase 0.4063, impact=high.', 'High-impact metric shock indicates instability beyond normal variation.', 'Assigned confidence 95% based on signal coherence and impact level.']}, 'llm_explanation': {'root_cause': 'Hyperparameter changes interacted with seed/randomness controls, producing unstable optimization behavior and measurable metric drift (accuracy drop 0.1789, loss increase 0.4063).', 'category': 'Hyperparameter instability', 'fix': 'Revert the unstable hyperparameter update, lock seed and random_state values, and validate with repeated runs under identical train/test split conditions.', 'failure_type': 'Hyperparameter instability', 'confidence': 95, 'reasoning_steps': ['Parsed git diff signals with keywords: seed.', 'Observed metric shift: accuracy drop 0.1789, loss increase 0.4063, impact=high.', 'High-impact metric shock indicates instability beyond normal variation.', 'Assigned confidence 95% based on signal coherence and impact level.']}, 'failure_type': 'Hyperparameter instability', 'attribution': {'file': 'scripts/run_experiment.py', 'line': 1, 'change': 'Detected hyperparameter instability linked to updates impacting accuracy, seed, dataset. Git blame and recent diff indicate this location is strongly associated with the observed drift.', 'blame_lines': [], 'changed_lines': ['+  accuracy_diff: 0.1789', '+  seed: 7', '+  dataset_hash_present: true']}, 'git_intelligence': {'diff': {'diff_snippet': "diff --git a/.empirical-auditor/experiments/decision.yaml b/.empirical-auditor/experiments/decision.yaml\nnew file mode 100644\nindex 0000000..af1aab6\n--- /dev/null\n+++ b/.empirical-auditor/experiments/decision.yaml\n@@ -0,0 +1,13 @@\n+severity: high\n+actions:\n+- bisect\n+- blame\n+- report\n+- pr\n+reasoning: Divergence exceeds 0.05; full forensic analysis is required.\n+metadata:\n+  accuracy_diff: 0.1789\n+  divergence: true\n+  seed: 7\n+  dataset_hash_present: true\n+  demo: false\ndiff --git a/.empirical-auditor/memory/audit_log.md b/.empirical-auditor/memory/audit_log.md\nindex b49aa4a..2fb18f5 100644\n--- a/.empirical-auditor/memory/audit_log.md\n+++ b/.empirical-auditor/memory/audit_log.md\n@@ -857,3 +857,4 @@ Simulated PR created: repro-failure-1775823101 -> main (analysis-only, no code c\n - 2026-04-10T12:17:43.681404+00:00: Experiment completed\n - 2026-04-10T12:17:43.846408+00:00: Divergence detection started\n - 2026-04-10T12:17:44.137869+00:00: Divergence detected=True\n+- 2026-04-10T12:17:44.483090+00:00: Decision engine: severity=high actions=['bisect', 'blame', 'report', 'pr']", 'affected_parameters': ['accuracy', 'seed', 'dataset'], 'changed_lines': ['+  accuracy_diff: 0.1789', '+  seed: 7', '+  dataset_hash_present: true']}, 'blame': {'file': 'scripts/run_experiment.py', 'line': 1, 'change': 'Unable to resolve blame metadata for target file.', 'blame_lines': []}}, 'suspected_commit': '0a56ebc', 'simulated_diff': {'summary': 'Unable to read commit details for 0a56ebc.', 'changed_files': []}, 'supporting_evidence': {'accuracy_diff': 0.1789, 'loss_diff': 0.4063, 'divergence': True}}
+- EXIT_CODE: 0
+- [STEP 5] Generating report
+- 2026-04-10T12:17:46.064746+00:00 [STEP 5] python scripts/generate_report.py
+- STDOUT:
+Report generated at C:\Users\prapu\AppData\Local\Temp\audit_repo_02dnhbe8\.empirical-auditor\memory\report.md
+- EXIT_CODE: 0
+- [STEP 6] Creating analysis branch for human review
+- 2026-04-10T12:17:46.510400+00:00 [STEP 6] python scripts/create_pr.py
+- STDOUT:
+Simulated PR created: repro-failure-1775823457 -> main (analysis-only, no code changes)
+- EXIT_CODE: 0
+- FINAL_RESULT: SUCCESS
+- PIPELINE_END: 2026-04-10T12:17:47.014694+00:00
