@@ -858,3 +858,70 @@ Simulated PR created: repro-failure-1775823101 -> main (analysis-only, no code c
 - 2026-04-10T12:13:33.242034+00:00: Divergence detection started
 - 2026-04-10T12:13:33.546418+00:00: [ERROR] Divergence check failed.
 - 2026-04-10T12:13:33.643976+00:00: Simulated analysis branch created: repro-failure-1775823206.\n
+## Pipeline Run
+
+- PIPELINE_START: 2026-04-10T12:13:29.528914+00:00
+- BASELINE_TAG_CREATED: baseline-v1
+- [STEP 1] Running experiment
+- 2026-04-10T12:13:29.653899+00:00 [STEP 1] python scripts/run_experiment.py
+- STDOUT:
+Experiment re-run complete: seed=7, accuracy=0.81, loss=0.5225
+- EXIT_CODE: 0
+- [STEP 2] Detecting divergence
+- 2026-04-10T12:13:33.242034+00:00 [STEP 2] python scripts/compare_results.py
+- STDERR:
+Traceback (most recent call last):
+  File "C:\Users\prapu\AppData\Local\Temp\audit_repo_wgojw58f\.empirical-auditor\scripts\compare_results.py", line 98, in <module>
+    main()
+  File "C:\Users\prapu\AppData\Local\Temp\audit_repo_wgojw58f\.empirical-auditor\scripts\compare_results.py", line 62, in main
+    baseline, baseline_source = load_baseline_from_git_tag()
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prapu\AppData\Local\Temp\audit_repo_wgojw58f\.empirical-auditor\scripts\compare_results.py", line 44, in load_baseline_from_git_tag
+    data = yaml.safe_load(show.stdout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prapu\anaconda3\envs\gitagent-env\Lib\site-packages\yaml\__init__.py", line 125, in safe_load
+    return load(stream, SafeLoader)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prapu\anaconda3\envs\gitagent-env\Lib\site-packages\yaml\__init__.py", line 81, in load
+    return loader.get_single_data()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prapu\anaconda3\envs\gitagent-env\Lib\site-packages\yaml\constructor.py", line 49, in get_single_data
+    node = self.get_single_node()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prapu\anaconda3\envs\gitagent-env\Lib\site-packages\yaml\composer.py", line 36, in get_single_node
+    document = self.compose_document()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prapu\anaconda3\envs\gitagent-env\Lib\site-packages\yaml\composer.py", line 55, in compose_document
+    node = self.compose_node(None, None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prapu\anaconda3\envs\gitagent-env\Lib\site-packages\yaml\composer.py", line 84, in compose_node
+    node = self.compose_mapping_node(anchor)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prapu\anaconda3\envs\gitagent-env\Lib\site-packages\yaml\composer.py", line 133, in compose_mapping_node
+    item_value = self.compose_node(node, item_key)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prapu\anaconda3\envs\gitagent-env\Lib\site-packages\yaml\composer.py", line 64, in compose_node
+    if self.check_event(AliasEvent):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prapu\anaconda3\envs\gitagent-env\Lib\site-packages\yaml\parser.py", line 98, in check_event
+    self.current_event = self.state()
+                         ^^^^^^^^^^^^
+  File "C:\Users\prapu\anaconda3\envs\gitagent-env\Lib\site-packages\yaml\parser.py", line 449, in parse_block_mapping_value
+    if not self.check_token(KeyToken, ValueToken, BlockEndToken):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\prapu\anaconda3\envs\gitagent-env\Lib\site-packages\yaml\scanner.py", line 116, in check_token
+    self.fetch_more_tokens()
+  File "C:\Users\prapu\anaconda3\envs\gitagent-env\Lib\site-packages\yaml\scanner.py", line 258, in fetch_more_tokens
+    raise ScannerError("while scanning for the next token", None,
+yaml.scanner.ScannerError: while scanning for the next token
+found character '\t' that cannot start any token
+  in "<unicode string>", line 5, column 1:
+    	hash: demo-dataset-v1
+    ^
+- EXIT_CODE: 1
+- [ERROR] Divergence check failed.
+- 2026-04-10T12:13:33.547424+00:00 [FAILURE-HANDLER] python scripts/create_pr.py
+- STDOUT:
+Simulated PR created: repro-failure-1775823206 -> main (analysis-only, no code changes)
+- EXIT_CODE: 0
+- FINAL_RESULT: FAILURE
