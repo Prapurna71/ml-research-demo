@@ -858,3 +858,8 @@ Simulated PR created: repro-failure-1775823101 -> main (analysis-only, no code c
 - 2026-04-10T12:17:43.846408+00:00: Divergence detection started
 - 2026-04-10T12:17:44.137869+00:00: Divergence detected=True
 - 2026-04-10T12:17:44.483090+00:00: Decision engine: severity=high actions=['bisect', 'blame', 'report', 'pr']
+- 2026-04-10T12:17:44.667095+00:00: External isolated mode skipped bisect due sidecar analysis constraints
+- 2026-04-10T12:17:44.667967+00:00: Decision engine skipped bisect for this run
+- 2026-04-10T12:17:44.669165+00:00: Root cause analysis started
+- 2026-04-10T12:17:45.849414+00:00: Root cause analysis completed
+- 2026-04-10T12:17:45.878574+00:00: Learned pattern: large metric drops often trace back to hyperparameter shifts.
