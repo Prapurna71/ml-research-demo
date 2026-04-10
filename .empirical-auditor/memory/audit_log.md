@@ -861,3 +861,44 @@ Simulated PR created: repro-failure-1775823101 -> main (analysis-only, no code c
 - 2026-04-10T12:16:29.366305+00:00: Bisect simulation started
 - 2026-04-10T12:16:29.983120+00:00: [ERROR] Bisect simulation failed.
 - 2026-04-10T12:16:30.081109+00:00: Simulated analysis branch created: repro-failure-1775823381.\n
+## Pipeline Run
+
+- PIPELINE_START: 2026-04-10T12:16:24.612529+00:00
+- BASELINE_TAG_CREATED: baseline-v1
+- [STEP 1] Running experiment
+- 2026-04-10T12:16:24.756290+00:00 [STEP 1] python scripts/run_experiment.py
+- STDOUT:
+Experiment re-run complete: seed=7, accuracy=0.81, loss=0.5225
+- EXIT_CODE: 0
+- [STEP 2] Detecting divergence
+- 2026-04-10T12:16:28.594534+00:00 [STEP 2] python scripts/compare_results.py
+- STDOUT:
+[WARNING] Failed to parse baseline from baseline-v1; falling back to workspace baseline
+divergence=true
+accuracy_diff=0.1789 threshold=0.05 loss_diff=0.4063
+- EXIT_CODE: 0
+- 2026-04-10T12:16:29.044815+00:00 [DECISION] python scripts/decision_engine.py
+- STDOUT:
+{"severity": "high", "actions": ["bisect", "blame", "report", "pr"], "reasoning": "Divergence exceeds 0.05; full forensic analysis is required.", "metadata": {"accuracy_diff": 0.1789, "divergence": true, "seed": 7, "dataset_hash_present": true, "demo": false}}
+- EXIT_CODE: 0
+- [STEP 3] Running bisect simulation
+- 2026-04-10T12:16:29.366305+00:00 [STEP 3] python scripts/bisect_simulation.py
+- STDERR:
+C:\Users\prapu\anaconda3\envs\gitagent-env\python.exe: can't open file 'C:\\Users\\prapu\\AppData\\Local\\Temp\\empirical-auditor-bisect-a7mr8x4j\\scripts\\run_experiment.py': [Errno 2] No such file or directory
+Traceback (most recent call last):
+  File "C:\Users\prapu\AppData\Local\Temp\audit_repo_usjtqlmk\.empirical-auditor\scripts\bisect_simulation.py", line 154, in <module>
+    main()
+  File "C:\Users\prapu\AppData\Local\Temp\audit_repo_usjtqlmk\.empirical-auditor\scripts\bisect_simulation.py", line 104, in main
+    run_experiment_at_commit(worktree_dir)
+  File "C:\Users\prapu\AppData\Local\Temp\audit_repo_usjtqlmk\.empirical-auditor\scripts\bisect_simulation.py", line 57, in run_experiment_at_commit
+    subprocess.run(
+  File "C:\Users\prapu\anaconda3\envs\gitagent-env\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\prapu\\anaconda3\\envs\\gitagent-env\\python.exe', 'C:\\Users\\prapu\\AppData\\Local\\Temp\\empirical-auditor-bisect-a7mr8x4j\\scripts\\run_experiment.py']' returned non-zero exit status 2.
+- EXIT_CODE: 1
+- [ERROR] Bisect simulation failed.
+- 2026-04-10T12:16:29.983120+00:00 [FAILURE-HANDLER] python scripts/create_pr.py
+- STDOUT:
+Simulated PR created: repro-failure-1775823381 -> main (analysis-only, no code changes)
+- EXIT_CODE: 0
+- FINAL_RESULT: FAILURE
