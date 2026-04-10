@@ -12,6 +12,7 @@ PARAMS_FILE = ROOT / "params.yaml"
 EXPERIMENTS_DIR = ROOT / "experiments"
 CURRENT_RESULTS_FILE = EXPERIMENTS_DIR / "current.yaml"
 BASELINE_RESULTS_FILE = EXPERIMENTS_DIR / "baseline.yaml"
+DATASET_HASH = "demo-dataset-v1"
 
 
 def load_params() -> dict:
@@ -19,16 +20,19 @@ def load_params() -> dict:
         return yaml.safe_load(handle)
 
 
-def load_data(seed: int):
+def load_data(seed: int, reproducible_split: bool):
     iris = load_iris()
     features, labels = iris.data[:, :3].astype(int), iris.target
-    return train_test_split(
-        features,
-        labels,
-        test_size=0.22,
-        random_state=seed,
-        stratify=labels,
-    )
+    # Keep the split deterministic only for baseline creation; later runs intentionally allow drift.
+    split_kwargs = {
+        "test_size": 0.22,
+        "shuffle": True,
+        "stratify": labels,
+    }
+    if reproducible_split:
+        split_kwargs["random_state"] = seed
+
+    return train_test_split(features, labels, **split_kwargs)
 
 
 def build_model(params: dict, seed: int) -> RandomForestClassifier:
@@ -56,8 +60,15 @@ def write_results(results: dict) -> None:
 def main() -> None:
     params = load_params()
     seed = int(params["seed"])
+    baseline_exists = BASELINE_RESULTS_FILE.exists()
+    run_mode = "current" if baseline_exists else "baseline"
 
-    train_features, test_features, train_labels, test_labels = load_data(seed)
+    print(f"[train] run_mode={run_mode} seed={seed} dataset_hash={DATASET_HASH}")
+
+    train_features, test_features, train_labels, test_labels = load_data(
+        seed,
+        reproducible_split=not baseline_exists,
+    )
     model = build_model(params, seed)
 
     model.fit(train_features, train_labels)
@@ -68,6 +79,7 @@ def main() -> None:
         "accuracy": round(accuracy, 4),
         "loss": round(1.0 - accuracy, 4),
         "seed": seed,
+        "dataset": {"hash": DATASET_HASH},
     }
 
     write_results(results)
