@@ -855,3 +855,6 @@ Simulated PR created: repro-failure-1775823101 -> main (analysis-only, no code c
 - 2026-04-10T12:13:29.652269+00:00: Created baseline tag: baseline-v1
 - 2026-04-10T12:13:29.653899+00:00: Experiment started
 - 2026-04-10T12:13:33.071055+00:00: Experiment completed
+- 2026-04-10T12:13:33.242034+00:00: Divergence detection started
+- 2026-04-10T12:13:33.546418+00:00: [ERROR] Divergence check failed.
+- 2026-04-10T12:13:33.643976+00:00: Simulated analysis branch created: repro-failure-1775823206.\n
