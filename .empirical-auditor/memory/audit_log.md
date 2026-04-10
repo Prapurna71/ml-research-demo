@@ -863,3 +863,5 @@ Simulated PR created: repro-failure-1775823101 -> main (analysis-only, no code c
 - 2026-04-10T12:17:44.669165+00:00: Root cause analysis started
 - 2026-04-10T12:17:45.849414+00:00: Root cause analysis completed
 - 2026-04-10T12:17:45.878574+00:00: Learned pattern: large metric drops often trace back to hyperparameter shifts.
+- 2026-04-10T12:17:46.064746+00:00: Report generation started
+- 2026-04-10T12:17:46.352434+00:00: Report generated
