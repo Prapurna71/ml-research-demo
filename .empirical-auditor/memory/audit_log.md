@@ -855,3 +855,5 @@ Simulated PR created: repro-failure-1775823101 -> main (analysis-only, no code c
 - 2026-04-10T12:16:24.754779+00:00: Created baseline tag: baseline-v1
 - 2026-04-10T12:16:24.755780+00:00: Experiment started
 - 2026-04-10T12:16:28.424357+00:00: Experiment completed
+- 2026-04-10T12:16:28.594534+00:00: Divergence detection started
+- 2026-04-10T12:16:28.841428+00:00: Divergence detected=True
