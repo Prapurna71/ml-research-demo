@@ -857,3 +857,4 @@ Simulated PR created: repro-failure-1775823101 -> main (analysis-only, no code c
 - 2026-04-10T12:17:43.681404+00:00: Experiment completed
 - 2026-04-10T12:17:43.846408+00:00: Divergence detection started
 - 2026-04-10T12:17:44.137869+00:00: Divergence detected=True
+- 2026-04-10T12:17:44.483090+00:00: Decision engine: severity=high actions=['bisect', 'blame', 'report', 'pr']
