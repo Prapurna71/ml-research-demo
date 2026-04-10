@@ -858,3 +858,6 @@ Simulated PR created: repro-failure-1775823101 -> main (analysis-only, no code c
 - 2026-04-10T12:16:28.594534+00:00: Divergence detection started
 - 2026-04-10T12:16:28.841428+00:00: Divergence detected=True
 - 2026-04-10T12:16:29.198467+00:00: Decision engine: severity=high actions=['bisect', 'blame', 'report', 'pr']
+- 2026-04-10T12:16:29.366305+00:00: Bisect simulation started
+- 2026-04-10T12:16:29.983120+00:00: [ERROR] Bisect simulation failed.
+- 2026-04-10T12:16:30.081109+00:00: Simulated analysis branch created: repro-failure-1775823381.\n
